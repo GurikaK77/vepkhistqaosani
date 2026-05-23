@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ka">
 <head>
@@ -38,35 +39,75 @@ body{
 /* ========== NAV ========== */
 nav{
   position: fixed; top:0; left:0; width:100%; z-index:1000;
-  background: rgba(26,10,2,0.96);
+  background: rgba(26,10,2,0.97);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(201,168,76,0.3);
-  padding: 0 clamp(1rem,4vw,3rem);
+  padding: 0 clamp(1rem,4vw,2rem);
   display:flex; align-items:center; justify-content:space-between;
-  height: 60px;
+  height: 58px;
 }
 .nav-brand{
   font-family:'Cinzel Decorative',serif;
-  font-size: clamp(0.55rem,1.2vw,0.85rem);
+  font-size: clamp(0.6rem,1.8vw,0.82rem);
   color:var(--gold);
-  letter-spacing:0.08em;
+  letter-spacing:0.06em;
   text-decoration:none;
   white-space:nowrap;
+  flex-shrink:0;
 }
+/* desktop links */
 .nav-links{
-  display:flex; gap:clamp(0.5rem,2vw,2rem); align-items:center; flex-wrap:wrap;
+  display:flex; gap:clamp(0.8rem,2vw,2rem); align-items:center;
 }
 .nav-links a{
   color: var(--parch-dark);
   text-decoration:none;
-  font-size: clamp(0.7rem,1.1vw,0.88rem);
-  letter-spacing:0.05em;
+  font-size: clamp(0.72rem,1.1vw,0.86rem);
+  letter-spacing:0.04em;
   transition: color 0.2s;
   font-family:'Noto Serif Georgian',serif;
   font-weight:400;
+  white-space:nowrap;
 }
 .nav-links a:hover{color:var(--gold)}
 .nav-links a.active{color:var(--gold);border-bottom:1px solid var(--gold);padding-bottom:2px}
+
+/* hamburger button */
+.nav-burger{
+  display:none;
+  flex-direction:column; justify-content:center; align-items:center;
+  gap:5px; width:36px; height:36px;
+  background:none; border:1px solid rgba(201,168,76,0.3);
+  border-radius:3px; cursor:pointer; padding:6px; flex-shrink:0;
+}
+.nav-burger span{
+  display:block; width:18px; height:1.5px;
+  background:var(--gold); border-radius:2px;
+  transition: all 0.3s;
+}
+.nav-burger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.nav-burger.open span:nth-child(2){opacity:0}
+.nav-burger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+/* mobile drawer */
+@media(max-width:640px){
+  .nav-links{
+    display:none;
+    position:fixed; top:58px; left:0; width:100%;
+    background:rgba(20,6,2,0.98);
+    border-bottom:1px solid rgba(201,168,76,0.25);
+    flex-direction:column; align-items:stretch;
+    padding:0.5rem 0; gap:0;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{
+    padding:0.85rem 1.5rem;
+    font-size:0.95rem;
+    border-bottom:1px solid rgba(201,168,76,0.08);
+  }
+  .nav-links a.active{border-bottom:1px solid rgba(201,168,76,0.08);padding-bottom:0.85rem}
+  .nav-burger{display:flex}
+}
 
 /* ========== HERO ========== */
 .hero{
@@ -470,11 +511,14 @@ footer a{color:var(--gold-dim);}
 <!-- NAV -->
 <nav id="main-nav">
   <a href="#" class="nav-brand">ვეფხისტყაოსანი &bull; ხელნაწერები</a>
-  <div class="nav-links">
-    <a href="#intro">შესავალი</a>
-    <a href="#manuscript-1">თავაქარაშვილი</a>
-    <a href="#manuscript-2">ავალიშვილი</a>
-    <a href="#" onclick="startPresentation();return false;" style="color:var(--gold);border:1px solid var(--gold-dim);padding:0.3rem 0.9rem;border-radius:2px;transition:all 0.2s;" onmouseover="this.style.background='rgba(201,168,76,0.15)'" onmouseout="this.style.background='transparent'">პრეზენტაცია</a>
+  <button class="nav-burger" id="nav-burger" onclick="toggleMenu()" aria-label="მენიუ">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links" id="nav-links">
+    <a href="#intro" onclick="closeMenu()">შესავალი</a>
+    <a href="#manuscript-1" onclick="closeMenu()">თავაქარაშვილი</a>
+    <a href="#manuscript-2" onclick="closeMenu()">ავალიშვილი</a>
+    <a href="#" onclick="startPresentation();closeMenu();return false;" style="color:var(--gold);border:1px solid var(--gold-dim);padding:0.3rem 0.9rem;border-radius:2px;transition:all 0.2s;" onmouseover="this.style.background='rgba(201,168,76,0.15)'" onmouseout="this.style.background='transparent'">პრეზენტაცია</a>
   </div>
 </nav>
 
@@ -682,6 +726,10 @@ footer a{color:var(--gold-dim);}
   <p style="color:var(--gold);font-family:'Cinzel Decorative',serif;font-size:0.8rem;letter-spacing:0.2em;margin-bottom:1rem">ვეფხისტყაოსანი</p>
   <p>კორნელი კეკელიძის სახელობის საქართველოს ხელნაწერთა ეროვნული ცენტრი</p>
   <p style="margin-top:0.5rem;opacity:0.6;font-size:0.75rem">შოთა რუსთაველი · XII საუკუნე · ქართული კულტურული მემკვიდრეობა</p>
+  <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(201,168,76,0.12)">
+    <p style="font-size:0.72rem;color:var(--gold-dim);letter-spacing:0.08em;margin-bottom:0.4rem">პრეზენტაცია მოამზადა</p>
+    <p style="font-family:'Noto Serif Georgian',serif;font-size:1rem;color:var(--gold-light);letter-spacing:0.05em;font-weight:600">გურამ ქართველიშვილმა</p>
+  </div>
 </footer>
 
 <!-- LIGHTBOX -->
@@ -851,6 +899,22 @@ footer a{color:var(--gold-dim);}
 </div><!-- end presentation -->
 
 <script>
+// ---- HAMBURGER MENU ----
+function toggleMenu(){
+  const burger=document.getElementById('nav-burger');
+  const links=document.getElementById('nav-links');
+  burger.classList.toggle('open');
+  links.classList.toggle('open');
+}
+function closeMenu(){
+  document.getElementById('nav-burger').classList.remove('open');
+  document.getElementById('nav-links').classList.remove('open');
+}
+document.addEventListener('click',e=>{
+  const nav=document.getElementById('main-nav');
+  if(!nav.contains(e.target)) closeMenu();
+});
+
 // ---- LIGHTBOX ----
 function openLightbox(src){
   document.getElementById('lb-img').src=src;
